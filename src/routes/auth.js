@@ -38,7 +38,11 @@ const authRouter = () => {
                 console.log(isValidpassword)
                 if(isValidpassword){
                     const token = user.getJWT()
-                    res.cookie("token", token);
+                    res.cookie("token", token, {
+                        httpOnly: true,
+                        secure: process.env.NODE_ENV === 'production',
+                        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax'
+                    });
                     res.status(200).send("Loggin Successfull")
                 } else {
                     throw new Error("Invalid Credentials");

@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 
@@ -9,10 +10,13 @@ const { errorMiddleWare } = require('./src/middleware')
 
 const app = express();
 
-const allowedOrigins = ["http://localhost:5173"]
+const port = process.env.PORT || 7777;
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim());
 
 const corsOptions = {
-    origin: 'http://localhost:5173',
+    origin: allowedOrigins,
     credentials: true,  // Exposes cookies and cookies via credentials
     optionsSuccessStatus: 200 // Fixes issues with older browsers (like IE11) responding to OPTIONS requests
 };
@@ -30,7 +34,7 @@ app.use(errorMiddleWare)
 
 connectDB().then(db => {
     console.log("DB connectedSuccesfully")
-    app.listen(7777,()=>{
-        console.log('Server is running at port 3000')
+    app.listen(port,()=>{
+        console.log(`Server is running at port ${port}`)
     })
 })

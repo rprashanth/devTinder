@@ -1,7 +1,10 @@
 const mongoose = require('mongoose');
 
 const connectDB = async() => {
-    return mongoose.connect('mongodb+srv://prashanth11311_db_user:ZhZOmCzRfvOJbSQk@nodecluster.powh2vk.mongodb.net/devTinder')
+    if (!process.env.MONGODB_URI) {
+        throw new Error('MONGODB_URI is not configured');
+    }
+    return mongoose.connect(process.env.MONGODB_URI)
 }
 
 

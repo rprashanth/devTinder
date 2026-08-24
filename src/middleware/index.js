@@ -26,7 +26,10 @@ const authenticationMiddleWare = async (req, res, next) => {
                 next({status: 401, message: "User unauthenticated"});
                 return
             }
-            const data = jwt.verify(token, '@secret');
+            if (!process.env.JWT_SECRET) {
+                throw new Error('JWT_SECRET is not configured');
+            }
+            const data = jwt.verify(token, process.env.JWT_SECRET);
             const user = await userModel.findById({ _id: data.id });
             if(!user) throw new Error("user not logged in")
             req.userId = user._id;
